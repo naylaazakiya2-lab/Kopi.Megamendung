@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOPILINK - Megamendung Coffee Traceability</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Leaflet.js Map CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <div id="app">
+    <!-- Dynamic Header -->
+    <header>
+      <div class="nav-container">
+        <a href="#/" class="logo">
+          <i class="fa-solid fa-leaf logo-leaf"></i> KOPILINK <span>Megamendung</span>
+        </a>
+        <nav>
+          <ul>
+            <li><a href="#/" id="nav-home">Beranda</a></li>
+            <li><a href="#/catalog" id="nav-catalog">Katalog</a></li>
+            <li><a href="#/scan" id="nav-scan">Lacak QR</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a href="#/scan" class="btn btn-primary btn-sm"><i class="fa-solid fa-qrcode"></i> Lacak Kopi</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Views Container -->
+    <main>
+      
+      <!-- 1. VIEW: HOME -->
+      <section id="view-home" class="view-section">
+        <div class="hero">
+          <div class="container hero-grid">
+            <div class="hero-text">
+              <div class="hero-tag">
+                <i class="fa-solid fa-medal"></i> Kopi Spesialti Jawa Barat
+              </div>
+              <h1>Lacak Keaslian Kopi <span>Megamendung</span> Anda</h1>
+              <p class="hero-desc">
+                Nikmati cita rasa kopi premium langsung dari lereng Megamendung, Bogor. Setiap cangkir memiliki cerita. Pindai kode QR pada kemasan Anda untuk melihat perjalanan transparan dari bibit, panen, sangrai, hingga ke tangan Anda.
+              </p>
+              <div class="hero-cta">
+                <a href="#/catalog" class="btn btn-primary"><i class="fa-solid fa-mug-hot"></i> Jelajahi Katalog</a>
+                <a href="#/scan" class="btn btn-outline"><i class="fa-solid fa-qrcode"></i> Pindai Kode QR</a>
+              </div>
+              
+              <!-- Quick Trace Search -->
+              <div class="quick-trace-box">
+                <h4><i class="fa-solid fa-search"></i> Lacak Cepat Nomor Batch</h4>
+                <div class="quick-trace-input-wrap">
+                  <input type="text" id="home-trace-input" placeholder="Masukkan nomor batch (contoh: KMG-2026-001)">
+                  <button id="home-trace-btn" class="btn btn-secondary">Cari</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="hero-visual">
+              <div class="map-card-badge">
+                <i class="fa-solid fa-map-location-dot"></i> Peta Perkebunan Megamendung
+              </div>
+              <div id="home-map" class="hero-map"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Catalog Section on Homepage -->
+        <div class="home-catalog container" style="border-top: 1px solid var(--border-color); padding-top: 60px;">
+          <div class="section-title-wrap">
+            <div class="section-subtitle">Katalog Kopi Khas Megamendung</div>
+            <h2 class="section-title">Koleksi Kopi Spesialti Kami</h2>
+          </div>
+          
+          <div id="home-catalog-grid" class="products-grid">
+            <!-- Dynamic product cards with actual photos will be rendered here by app.js -->
+          </div>
+          
+          <div style="text-align: center; margin-top: 40px;">
+            <a href="#/catalog" class="btn btn-primary"><i class="fa-solid fa-mug-hot"></i> Lihat Semua Produk & Filter</a>
+          </div>
+        </div>
+
+        <!-- Story Section -->
+        <div class="home-story container">
+          <div class="section-title-wrap">
+            <div class="section-subtitle">Dari Kebun Ke Cangkir</div>
+            <h2 class="section-title">Perjalanan Rantai Pasok Kopi Kami</h2>
+          </div>
+          
+          <div class="story-intro">
+            Kami menjaga kualitas kopi dengan melacak setiap detail proses secara transparan. Berikut adalah tahapan penting perjalanan kopi KOPILINK Megamendung:
+          </div>
+
+          <div class="interactive-story-timeline">
+            <!-- Step 1 -->
+            <div class="story-item">
+              <div class="story-node"></div>
+              <div class="story-card">
+                <div class="story-icon"><i class="fa-solid fa-seedling"></i></div>
+                <h4>1. Budidaya & Penanaman</h4>
+                <p>Kopi Arabica dan Robusta ditanam di ketinggian 1.100 - 1.300 mdpl di tanah vulkanik subur Megamendung oleh petani lokal binaan kami.</p>
+              </div>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="story-item">
+              <div class="story-node"></div>
+              <div class="story-card">
+                <div class="story-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+                <h4>2. Panen Pilih Merah</h4>
+                <p>Petani hanya memetik buah kopi yang sudah matang merah sempurna (cherry) secara manual untuk menjamin kualitas rasa manis alami kopi.</p>
+              </div>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="story-item">
+              <div class="story-node"></div>
+              <div class="story-card">
+                <div class="story-icon"><i class="fa-solid fa-filter"></i></div>
+                <h4>3. Pemrosesan Basah / Kering</h4>
+                <p>Buah kopi diolah menggunakan metode Honey, Natural, Full Wash, atau Anaerobic fermentasi untuk memunculkan profil rasa buah-buahan yang khas.</p>
+              </div>
+            </div>
+            
+            <!-- Step 4 -->
+            <div class="story-item">
+              <div class="story-node"></div>
+              <div class="story-card">
+                <div class="story-icon"><i class="fa-solid fa-fire"></i></div>
+                <h4>4. Penyangraian (Roasting)</h4>
+                <p>Biji kopi hijau disangrai oleh Roast Master kami menggunakan profil penyangraian presisi untuk memunculkan cita rasa optimal.</p>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="story-item">
+              <div class="story-node"></div>
+              <div class="story-card">
+                <div class="story-icon"><i class="fa-solid fa-box-open"></i></div>
+                <h4>5. Pengemasan & Kode QR</h4>
+                <p>Setiap batch dikemas menggunakan katup satu arah (one-way valve) dan ditempeli kode QR unik sebagai identitas digital rantai pasok.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. VIEW: CATALOG -->
+      <section id="view-catalog" class="view-section">
+        <div class="container">
+          <div class="section-title-wrap">
+            <div class="section-subtitle">Pilihan Kopi Terbaik</div>
+            <h2 class="section-title">Katalog Produk Megamendung</h2>
+          </div>
+
+          <div class="catalog-layout">
+            <!-- Sidebar Filters -->
+            <aside class="filters-sidebar">
+              <div class="filter-group">
+                <h3>Cari Kopi</h3>
+                <div class="search-input-wrap">
+                  <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                  <input type="text" id="catalog-search" placeholder="Cari nama produk...">
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <h3>Tingkat Sangrai</h3>
+                <div class="filter-options">
+                  <label class="filter-checkbox">
+                    <input type="checkbox" name="filter-roast" value="Light"> Light
+                  </label>
+                  <label class="filter-checkbox">
+                    <input type="checkbox" name="filter-roast" value="Medium"> Medium
+                  </label>
+                  <label class="filter-checkbox">
+                    <input type="checkbox" name="filter-roast" value="Dark"> Dark
+                  </label>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <h3>Metode Proses</h3>
+                <div class="filter-options">
+                  <label class="filter-checkbox">
+                    <input type="checkbox" name="filter-process" value="Natural"> Natural
+                  </label>
+                  <label class="filter-checkbox">
+                    <input type="checkbox" name="filter-process" value="Honey"> Honey
+                  </label>
+                  <label class="filter-checkbox">
+                    <input type="checkbox" name="filter-process" value="Full Wash"> Full Wash
+                  </label>
+                  <label class="filter-checkbox">
+                    <input type="checkbox" name="filter-process" value="Anaerobic"> Anaerobic
+                  </label>
+                </div>
+              </div>
+
+              <button id="reset-filters" class="btn btn-outline" style="width: 100%; justify-content: center; padding: 10px;">
+                <i class="fa-solid fa-rotate-left"></i> Atur Ulang Filter
+              </button>
+            </aside>
+
+            <!-- Products Grid Container -->
+            <div class="catalog-main">
+              <div id="catalog-grid" class="products-grid">
+                <!-- Dynamic cards rendered from app.js -->
+              </div>
+              <div id="catalog-empty" class="empty-catalog" style="display: none;">
+                <i class="fa-solid fa-mug-hot"></i>
+                <p>Produk tidak ditemukan. Cobalah mengubah filter pencarian Anda.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. VIEW: PRODUCT DETAIL -->
+      <section id="view-detail" class="view-section">
+        <div class="container">
+          <a href="#/catalog" class="btn btn-text" style="margin-bottom: 24px; padding-left: 0;">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Katalog
+          </a>
+          
+          <div id="product-detail-content" class="detail-layout">
+            <!-- Rendered dynamically from app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. VIEW: SCAN QR -->
+      <section id="view-scan" class="view-section">
+        <div class="container">
+          <div class="scan-layout">
+            <div class="scan-title-wrap">
+              <div class="section-subtitle">Ketertelusuran Transparan</div>
+              <h2>Pindai Kode QR Kopi</h2>
+              <p style="color: var(--text-muted); font-size: 14px; max-width: 450px; margin: 0 auto;">
+                Dekatkan kode QR pada kemasan kopi KOPILINK Megamendung ke arah kamera Anda untuk melihat riwayat proses rantai pasok secara langsung.
+              </p>
+            </div>
+
+            <!-- Scanner Box Area -->
+            <div class="scanner-area-wrapper">
+              <div id="reader" style="display: none;"></div>
+              <div id="scanner-placeholder" class="scanner-placeholder">
+                <i class="fa-solid fa-qrcode"></i>
+                <p>Kamera belum aktif</p>
+                <button id="start-scan-btn" class="btn btn-primary"><i class="fa-solid fa-camera"></i> Aktifkan Kamera</button>
+              </div>
+            </div>
+
+            <div id="scanner-controls" class="scanner-actions" style="display: none;">
+              <button id="stop-scan-btn" class="btn btn-accent"><i class="fa-solid fa-ban"></i> Matikan Kamera</button>
+            </div>
+
+            <div class="scan-divider">ATAU MASUKKAN MANUAL KODE BATCH</div>
+
+            <!-- Manual Input Fallback -->
+            <div class="manual-entry-box">
+              <input type="text" id="manual-batch-input" placeholder="Masukkan nomor batch (contoh: KMG-2026-001)">
+              <button id="submit-batch-btn" class="btn btn-secondary">Cari Batch</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. VIEW: TRACEABILITY RESULT -->
+      <section id="view-trace" class="view-section">
+        <div id="trace-result-container">
+          <!-- Rendered dynamically by routing from app.js. Shows: -->
+          <!-- 1. Header Banner with Batch Number and Product Title -->
+          <!-- 2. Two Column layout: Left (Journey Vertical Timeline) & Right (Plantation Leaflet Map & Stats) -->
+        </div>
+      </section>
+
+      <!-- 6. VIEW: ADMIN DASHBOARD -->
+      <section id="view-admin" class="view-section">
+        <div class="admin-layout">
+          <!-- Admin Sidebar -->
+          <aside class="admin-sidebar">
+            <div style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: #fff; padding-left: 16px; margin-bottom: 10px;">
+              <i class="fa-solid fa-lock"></i> Portal Admin
+            </div>
+            <ul class="admin-nav">
+              <li class="admin-nav-item active" data-target="admin-overview">
+                <button><i class="fa-solid fa-chart-line"></i> Ringkasan</button>
+              </li>
+              <li class="admin-nav-item" data-target="admin-batches">
+                <button><i class="fa-solid fa-boxes-stacked"></i> Kelola Batch</button>
+              </li>
+              <li class="admin-nav-item" data-target="admin-products">
+                <button><i class="fa-solid fa-mug-hot"></i> Kelola Produk</button>
+              </li>
+              <li class="admin-nav-item" data-target="admin-farmers">
+                <button><i class="fa-solid fa-users"></i> Kelola Petani</button>
+              </li>
+              <li class="admin-nav-item" data-target="admin-qr">
+                <button><i class="fa-solid fa-qrcode"></i> Cetak Kode QR</button>
+              </li>
+            </ul>
+          </aside>
+
+          <!-- Admin Panels Area -->
+          <div class="admin-content">
+            
+            <!-- PANEL: OVERVIEW -->
+            <div id="admin-overview" class="admin-panel active">
+              <div class="admin-header">
+                <div>
+                  <h2>Ringkasan Analytics</h2>
+                  <p class="admin-title-desc">Gambaran performa produksi dan ketertelusuran KOPILINK</p>
+                </div>
+              </div>
+
+              <!-- Quick stats cards -->
+              <div class="admin-stats-grid">
+                <div class="stat-card">
+                  <div class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                  <div class="stat-info">
+                    <span>Total Batch</span>
+                    <h3 id="stat-total-batches">0</h3>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                  <div class="stat-info">
+                    <span>Total Produk</span>
+                    <h3 id="stat-total-products">0</h3>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                  <div class="stat-info">
+                    <span>Total Petani</span>
+                    <h3 id="stat-total-farmers">0</h3>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon" style="color: var(--accent); background-color: #fff0f3;"><i class="fa-solid fa-star"></i></div>
+                  <div class="stat-info">
+                    <span>Avg Cupping</span>
+                    <h3 id="stat-avg-cupping">0.0</h3>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Production & Distribution Charts -->
+              <div class="admin-charts-grid">
+                <div class="chart-card">
+                  <h4><i class="fa-solid fa-chart-area"></i> Volume Produksi Kopi per Bulan (Kg)</h4>
+                  <div class="chart-container">
+                    <canvas id="chart-production-volume"></canvas>
+                  </div>
+                </div>
+                <div class="chart-card">
+                  <h4><i class="fa-solid fa-chart-pie"></i> Distribusi Varietas Kopi</h4>
+                  <div class="chart-container">
+                    <canvas id="chart-varieties-distribution"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL: BATCHES -->
+            <div id="admin-batches" class="admin-panel">
+              <div class="admin-header">
+                <div>
+                  <h2>Kelola Batch Produksi</h2>
+                  <p class="admin-title-desc">Daftar batch kopi yang memiliki identitas pelacakan QR</p>
+                </div>
+                <button id="admin-add-batch-btn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Tambah Batch</button>
+              </div>
+              
+              <div class="admin-card">
+                <div class="table-responsive">
+                  <table class="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Kode Batch</th>
+                        <th>Produk</th>
+                        <th>Petani / Kebun</th>
+                        <th>Tanggal Panen</th>
+                        <th>Skor Cupping</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-batches-table-body">
+                      <!-- Rendered dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL: PRODUCTS -->
+            <div id="admin-products" class="admin-panel">
+              <div class="admin-header">
+                <div>
+                  <h2>Kelola Daftar Produk</h2>
+                  <p class="admin-title-desc">Konfigurasi produk kopi yang ditawarkan di katalog</p>
+                </div>
+                <button id="admin-add-product-btn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Tambah Produk</button>
+              </div>
+              
+              <div class="admin-card">
+                <div class="table-responsive">
+                  <table class="admin-table">
+                    <thead>
+                      <tr>
+                        <th>ID Produk</th>
+                        <th>Nama Produk</th>
+                        <th>Tingkat Sangrai</th>
+                        <th>Metode Proses</th>
+                        <th>Harga</th>
+                        <th>Catatan Rasa</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-products-table-body">
+                      <!-- Rendered dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL: FARMERS -->
+            <div id="admin-farmers" class="admin-panel">
+              <div class="admin-header">
+                <div>
+                  <h2>Kelola Mitra Petani</h2>
+                  <p class="admin-title-desc">Kelompok tani dan kebun kopi di wilayah Megamendung</p>
+                </div>
+                <button id="admin-add-farmer-btn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Tambah Petani</button>
+              </div>
+              
+              <div class="admin-card">
+                <div class="table-responsive">
+                  <table class="admin-table">
+                    <thead>
+                      <tr>
+                        <th>ID Petani</th>
+                        <th>Nama Petani</th>
+                        <th>Nama Kebun</th>
+                        <th>Ketinggian (mdpl)</th>
+                        <th>Koordinat</th>
+                        <th>Jumlah Pohon</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-farmers-table-body">
+                      <!-- Rendered dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL: QR GENERATOR -->
+            <div id="admin-qr" class="admin-panel">
+              <div class="admin-header">
+                <div>
+                  <h2>Generator & Cetak Kode QR</h2>
+                  <p class="admin-title-desc">Pilih batch kopi untuk menghasilkan tag QR ketertelusuran siap cetak</p>
+                </div>
+              </div>
+
+              <div class="qr-generator-layout">
+                <div class="admin-card">
+                  <h4 style="margin-bottom: 20px;">Pilih Batch Kopi</h4>
+                  <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="qr-select-batch">Nomor Batch</label>
+                    <select id="qr-select-batch">
+                      <option value="">-- Pilih Batch --</option>
+                      <!-- Rendered dynamically -->
+                    </select>
+                  </div>
+                  
+                  <div class="form-group" style="margin-bottom: 24px;">
+                    <label for="qr-label-size">Ukuran Label</label>
+                    <select id="qr-label-size">
+                      <option value="200">Kecil (200px)</option>
+                      <option value="300" selected>Sedang (300px)</option>
+                      <option value="400">Besar (400px)</option>
+                    </select>
+                  </div>
+
+                  <button id="btn-print-qr" class="btn btn-secondary" style="width: 100%; justify-content: center;" disabled>
+                    <i class="fa-solid fa-print"></i> Cetak Label QR
+                  </button>
+                </div>
+
+                <div class="qr-preview-box">
+                  <div id="qr-canvas-container" class="qr-canvas-holder">
+                    <div class="qr-placeholder">
+                      <i class="fa-solid fa-qrcode"></i>
+                      <p>Pilih batch di sebelah kiri untuk menghasilkan pratinjau QR Code</p>
+                    </div>
+                  </div>
+                  <h3 id="qr-preview-batch-title" style="margin-bottom: 6px;">-</h3>
+                  <p id="qr-preview-batch-code" style="font-size: 13px; font-family: monospace; color: var(--text-muted);">-</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>KOPILINK Megamendung</h3>
+          <p>
+            Platform ketertelusuran kopi transparan dari kebun di pegunungan Megamendung, Bogor, Jawa Barat langsung menuju cangkir Anda.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#/">Beranda</a></li>
+            <li><a href="#/catalog">Katalog Kopi</a></li>
+            <li><a href="#/scan">Pindai QR Kemasan</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Batch Populer</h4>
+          <ul>
+            <li><a href="#/trace/KMG-2026-001">KMG-2026-001</a></li>
+            <li><a href="#/trace/KMG-2026-002">KMG-2026-002</a></li>
+            <li><a href="#/trace/KMG-2026-003">KMG-2026-003</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hubungi Kami</h4>
+          <ul style="color: rgba(255, 255, 255, 0.5); font-size: 14px; gap: 8px;">
+            <li><i class="fa-solid fa-location-dot"></i> Kec. Megamendung, Kabupaten Bogor, Jawa Barat</li>
+            <li><i class="fa-solid fa-envelope"></i> info@kopilink-megamendung.id</li>
+            <li><i class="fa-solid fa-phone"></i> +62 812-3456-7890</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 KOPILINK Megamendung. Hak Cipta Dilindungi.</p>
+        <p>Gaya Modern, Minimalis & Clean</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ------------------- ADMIN MODALS ------------------- -->
+  
+  <!-- MODAL: ADD/EDIT PRODUCT -->
+  <div id="modal-product" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-product-title">Tambah Produk Baru</h3>
+        <button class="modal-close" onclick="closeModal('modal-product')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-product">
+          <input type="hidden" id="form-product-id">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="prod-name">Nama Produk</label>
+              <input type="text" id="prod-name" required placeholder="Contoh: Megamendung Yellow Honey">
+            </div>
+            <div class="form-group">
+              <label for="prod-price">Harga (Rp)</label>
+              <input type="number" id="prod-price" required placeholder="Contoh: 85000">
+            </div>
+            <div class="form-group">
+              <label for="prod-roast">Tingkat Sangrai</label>
+              <select id="prod-roast" required>
+                <option value="Light">Light</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Dark">Dark</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="prod-process">Metode Pemrosesan</label>
+              <select id="prod-process" required>
+                <option value="Natural">Natural</option>
+                <option value="Honey" selected>Honey</option>
+                <option value="Full Wash">Full Wash</option>
+                <option value="Anaerobic">Anaerobic</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="prod-notes">Catatan Rasa (Pisahkan dengan koma)</label>
+              <input type="text" id="prod-notes" placeholder="Contoh: Citrus, Honey, Caramel, Floral">
+            </div>
+            <div class="form-group full-width">
+              <label for="prod-desc">Deskripsi Lengkap Produk</label>
+              <textarea id="prod-desc" rows="3" placeholder="Tuliskan cerita dan keunggulan kopi ini..." required></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="closeModal('modal-product')">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Produk</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD/EDIT BATCH -->
+  <div id="modal-batch" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-batch-title">Tambah Batch Produksi Baru</h3>
+        <button class="modal-close" onclick="closeModal('modal-batch')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-batch">
+          <input type="hidden" id="form-batch-code">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="batch-product">Pilih Produk Kopi</label>
+              <select id="batch-product" required>
+                <!-- Dynamic option list -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="batch-farmer">Petani / Kebun Asal</label>
+              <select id="batch-farmer" required>
+                <!-- Dynamic option list -->
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="batch-harvest-date">Tanggal Panen</label>
+              <input type="date" id="batch-harvest-date" required>
+            </div>
+            <div class="form-group">
+              <label for="batch-process-date">Tanggal Pemrosesan</label>
+              <input type="date" id="batch-process-date" required>
+            </div>
+            <div class="form-group">
+              <label for="batch-roast-date">Tanggal Roasting</label>
+              <input type="date" id="batch-roast-date" required>
+            </div>
+            <div class="form-group">
+              <label for="batch-package-date">Tanggal Pengemasan</label>
+              <input type="date" id="batch-package-date" required>
+            </div>
+
+            <div class="form-group">
+              <label for="batch-moisture">Kadar Air Biji Hijau (%)</label>
+              <input type="number" step="0.1" id="batch-moisture" required placeholder="Contoh: 11.2">
+            </div>
+            <div class="form-group">
+              <label for="batch-ferment">Durasi Fermentasi (Jam)</label>
+              <input type="number" id="batch-ferment" required placeholder="Contoh: 36">
+            </div>
+            <div class="form-group">
+              <label for="batch-cupping">Skor Cupping (0 - 100)</label>
+              <input type="number" step="0.1" id="batch-cupping" required placeholder="Contoh: 85.5">
+            </div>
+            <div class="form-group">
+              <label for="batch-roaster">Roast Master</label>
+              <input type="text" id="batch-roaster" required placeholder="Contoh: Ahmad Fauzi">
+            </div>
+            <div class="form-group">
+              <label for="batch-status">Status Batch</label>
+              <select id="batch-status" required>
+                <option value="Panen">Dipanen</option>
+                <option value="Proses">Diolah</option>
+                <option value="Sangrai">Disangrai</option>
+                <option value="Kemas">Dikemas</option>
+                <option value="Kirim" selected>Dikirim / Siap Jual</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="batch-volume">Volume Produksi (Kg)</label>
+              <input type="number" id="batch-volume" required placeholder="Contoh: 150">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="closeModal('modal-batch')">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Batch</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD/EDIT FARMER -->
+  <div id="modal-farmer" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-farmer-title">Tambah Mitra Petani Baru</h3>
+        <button class="modal-close" onclick="closeModal('modal-farmer')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-farmer">
+          <input type="hidden" id="form-farmer-id">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="farm-name">Nama Petani</label>
+              <input type="text" id="farm-name" required placeholder="Contoh: Pak Supriatna">
+            </div>
+            <div class="form-group">
+              <label for="farm-garden">Nama Kebun</label>
+              <input type="text" id="farm-garden" required placeholder="Contoh: Kebun Cipendawa Megamendung">
+            </div>
+            <div class="form-group">
+              <label for="farm-altitude">Ketinggian Lahan (mdpl)</label>
+              <input type="number" id="farm-altitude" required placeholder="Contoh: 1250">
+            </div>
+            <div class="form-group">
+              <label for="farm-trees">Estimasi Jumlah Pohon</label>
+              <input type="number" id="farm-trees" required placeholder="Contoh: 800">
+            </div>
+            <div class="form-group">
+              <label for="farm-lat">Garis Lintang (Latitude)</label>
+              <input type="number" step="0.000001" id="farm-lat" required placeholder="Contoh: -6.674823">
+            </div>
+            <div class="form-group">
+              <label for="farm-lng">Garis Bujur (Longitude)</label>
+              <input type="number" step="0.000001" id="farm-lng" required placeholder="Contoh: 106.914832">
+            </div>
+          </div>
+          <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 24px; margin-top: -10px;">
+            *Isi koordinat latitude dan longitude dengan benar agar titik kebun petani terplot secara otomatis pada peta interaktif Leaflet.js.
+          </p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="closeModal('modal-farmer')">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Petani</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- JavaScript CDN Scripts -->
+  <!-- Leaflet Map JS Library -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  
+  <!-- Chart.js Library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- QRCode.js Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  
+  <!-- HTML5 QR Code Scanner Library -->
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  
+  <!-- Custom SPA Application Logic -->
+  <script src="app.js"></script>
+
+</body>
+</html>
